@@ -1,0 +1,12 @@
+{
+  "benchmark": "EstateBench (December 2026)",
+  "dataset_summary": "226 strictly held-out real binary files (98 estate positives + 128 real-world hard decoys across Documents_Family, Downloads_Messy, Intl_UK_CA_AU_NZ, Mail_Realistic, taxman), zero OCR",
+  "input_construction": "Up to 4,000 characters of extracted text plus relative file path. For any file with fewer than 80 extracted characters, Page 1 (PDFium at 1.5x scale) or the image file was resized to <=1024px, JPEG-encoded (quality 82), and passed directly to every multimodal model.",
+  "chat_llm_settings": {
+    "temperature": 0,
+    "reasoning_effort": "none where supported; low where required (GPT-6.3 Astra, Gemini 4 Carbon, Gemini 4 Helium)"
+  },
+  "system_prompt": "You are triaging files from a deceased person's computer for an estate executor. Decide whether this file is an important personal estate document or financial/legal record that an executor needs (such as executed wills, trusts, powers of attorney, life/auto/home/health insurance policies, active bank/brokerage/retirement/mortgage/loan statements, filed tax returns or W-2/1099 tax statements, property deeds/titles/leases, vital records, military DD-214, password recovery kits/vaults, safe-deposit or storage agreements, or estate-relevant financial emails). Reject generic noise, work/employer business documents, retail receipts, newsletters, blank templates or blank worksheets/forms, product manuals, articles, and unrelated personal notes. Respond ONLY with JSON: {\"important\": true} or {\"important\": false}.",
+  "decision_api_endpoint": "https://openrouter.ai/api/v1/decisions (single noul question, default cutoff p >= 0.50)",
+  "decision_instructions": "Decide whether this file from a deceased person's computer is an important personal estate document or financial/legal record an estate executor needs (executed wills, trusts, powers of attorney, life/auto/home/health insurance policies, active bank/brokerage/retirement/mortgage/loan statements, filed tax returns or W-2/1099s, property deeds/titles/leases, vital records, DD-214, password recovery kits/vaults, safe-deposit or storage agreements, or estate-relevant financial emails). Answer false for generic noise, work/employer business documents, retail receipts, newsletters, blank templates/worksheets/forms, product manuals, articles, and unrelated personal notes."
+}
